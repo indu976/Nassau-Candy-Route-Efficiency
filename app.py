@@ -9,8 +9,19 @@ st.set_page_config(page_title="Nassau Candy - Route Efficiency", layout="wide")
 @st.cache_data
 def get_data():
     df = pd.read_csv("cleaned.csv")
+    
+    # Fix dates and calculate Lead Time dynamically
     df["Order Date"] = pd.to_datetime(df["Order Date"])
     df["Ship Date"] = pd.to_datetime(df["Ship Date"])
+    
+    raw_gap = (df["Ship Date"] - df["Order Date"]).dt.days
+    years_off = ((raw_gap - 7) // 365).clip(lower=0)
+    df["Lead Time"] = raw_gap - (years_off * 365)
+    
+    # Create route columns dynamically
+    df["Route_Region"] = df["Factory"] + " -> " + df["Region"]
+    df["Route_State"] = df["Factory"] + " -> " + df["State/Province"]
+    
     return df
 
 df = get_data()
