@@ -18,6 +18,27 @@ def get_data():
     years_off = ((raw_gap - 7) // 365).clip(lower=0)
     df["Lead Time"] = raw_gap - (years_off * 365)
     
+    # Map Factories dynamically
+    factory_map = {
+        "Wonka Bar - Nutty Crunch Surprise": "Lot's O' Nuts",
+        "Wonka Bar - Fudge Mallows":         "Lot's O' Nuts",
+        "Wonka Bar -Scrumdiddlyumptious":    "Lot's O' Nuts",
+        "Wonka Bar - Milk Chocolate":        "Wicked Choccy's",
+        "Wonka Bar - Triple Dazzle Caramel": "Wicked Choccy's",
+        "Laffy Taffy":                       "Sugar Shack",
+        "SweeTARTS":                         "Sugar Shack",
+        "Nerds":                             "Sugar Shack",
+        "Fun Dip":                           "Sugar Shack",
+        "Fizzy Lifting Drinks":              "Sugar Shack",
+        "Everlasting Gobstopper":            "Secret Factory",
+        "Hair Toffee":                       "The Other Factory",
+        "Lickable Wallpaper":                "Secret Factory",
+        "Wonka Gum":                         "Secret Factory",
+        "Kazookles":                         "The Other Factory",
+    }
+    df["Product Name"] = df["Product Name"].str.strip()
+    df["Factory"] = df["Product Name"].map(factory_map).fillna("Unknown")
+    
     # Create route columns dynamically
     df["Route_Region"] = df["Factory"] + " -> " + df["Region"]
     df["Route_State"] = df["Factory"] + " -> " + df["State/Province"]
