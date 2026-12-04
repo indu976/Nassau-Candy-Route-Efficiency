@@ -8,8 +8,9 @@ st.set_page_config(page_title="Nassau Candy - Route Efficiency", layout="wide")
 
 @st.cache_data
 def get_data():
-    url = "https://raw.githubusercontent.com/indu976/Nassau-Candy-Route-Efficiency/main/cleaned.csv"
-    df = pd.read_csv(url)
+    df = pd.read_csv("cleaned.csv")
+    df["Order Date"] = pd.to_datetime(df["Order Date"])
+    df["Ship Date"] = pd.to_datetime(df["Ship Date"])
     return df
 
 df = get_data()
